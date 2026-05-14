@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>My Applications</title>
+
+  <!-- GOOGLE FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Inter',sans-serif;
+    }
+
+    body{
+      background:#f8fafc;
+      color:#111827;
+    }
+
+    /* NAVBAR */
+
+    .navbar{
+      width:100%;
+      height:80px;
+      background:white;
+      border-bottom:1px solid #e5e7eb;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 60px;
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:700;
+      color:#2563eb;
+    }
+
+    .back-btn{
+      border:none;
+      background:#2563eb;
+      color:white;
+      padding:12px 22px;
+      border-radius:10px;
+      cursor:pointer;
+      font-size:14px;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .back-btn:hover{
+      background:#1d4ed8;
+      transform:translateY(-2px);
+    }
+
+    /* HEADER */
+
+    .header{
+      max-width:1200px;
+      margin:auto;
+      padding:60px 20px 30px;
+    }
+
+    .header h1{
+      font-size:48px;
+      margin-bottom:12px;
+    }
+
+    .header p{
+      color:#6b7280;
+      font-size:16px;
+    }
+
+    /* APPLICATION GRID */
+
+    .container{
+      max-width:1200px;
+      margin:auto;
+      padding:20px;
+    }
+
+    .applications-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+      gap:28px;
+    }
+
+    /* CARD */
+
+    .application-card{
+      background:white;
+      border:1px solid #e5e7eb;
+      border-radius:22px;
+      padding:26px;
+      transition:0.3s;
+    }
+
+    .application-card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 15px 35px rgba(0,0,0,0.07);
+    }
+
+    .top{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      margin-bottom:20px;
+    }
+
+    .company{
+      font-size:14px;
+      color:#6b7280;
+      margin-bottom:8px;
+      font-weight:500;
+    }
+
+    .job-title{
+      font-size:24px;
+      font-weight:700;
+      color:#111827;
+    }
+
+    .location{
+      margin-top:16px;
+      display:inline-block;
+      background:#eff6ff;
+      color:#2563eb;
+      padding:8px 14px;
+      border-radius:30px;
+      font-size:13px;
+      font-weight:500;
+    }
+
+    /* STATUS */
+
+    .status{
+      padding:8px 14px;
+      border-radius:30px;
+      font-size:13px;
+      font-weight:600;
+      white-space:nowrap;
+    }
+
+    .APPLIED{
+      background:#dcfce7;
+      color:#166534;
+    }
+
+    .PENDING{
+      background:#fef3c7;
+      color:#92400e;
+    }
+
+    .REJECTED{
+      background:#fee2e2;
+      color:#991b1b;
+    }
+
+    /* RESUME */
+
+    .resume-section{
+      margin-top:28px;
+      padding-top:20px;
+      border-top:1px solid #f1f5f9;
+    }
+
+    .resume-title{
+      font-size:14px;
+      color:#6b7280;
+      margin-bottom:10px;
+    }
+
+    .resume-link{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      text-decoration:none;
+      color:#2563eb;
+      font-weight:600;
+      transition:0.2s;
+    }
+
+    .resume-link:hover{
+      color:#1d4ed8;
+    }
+
+    /* EMPTY */
+
+    .empty{
+      text-align:center;
+      margin-top:100px;
+      color:#6b7280;
+      font-size:18px;
+    }
+
+    /* MOBILE */
+
+    @media(max-width:768px){
+
+      .navbar{
+        padding:0 20px;
+      }
+
+      .logo{
+        font-size:24px;
+      }
+
+      .header h1{
+        font-size:34px;
+      }
+
+      .back-btn{
+        padding:10px 16px;
+        font-size:13px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <div class="navbar">
+
+    <div class="logo">
+      Job Portal
+    </div>
+
+    <button 
+      class="back-btn"
+      onclick="window.location.href='jobs.html'"
+    >
+      Back to Jobs
+    </button>
+
+  </div>
+
+  <!-- HEADER -->
+
+  <div class="header">
+
+    <h1>My Applications</h1>
+
+    <p>
+      Track your job applications and resume submissions.
+    </p>
+
+  </div>
+
+  <!-- APPLICATIONS -->
+
+  <div class="container">
+
+    <div class="applications-grid" id="applications"></div>
+
+  </div>
+
+  <script>
+
+    function loadApplications(){
+
+      const userId = localStorage.getItem("userId");
+
+      fetch(`http://localhost:8080/api/applications/user/${userId}`)
+
+      .then(res => res.json())
+
+      .then(data => {
+
+        let html = "";
+
+        if(data.length === 0){
+
+          html = `
+            <div class="empty">
+              No applications found.
+            </div>
+          `;
+
+        }
+
+        data.forEach(app => {
+
+          html += `
+
+          <div class="application-card">
+
+            <div class="top">
+
+              <div>
+
+                <div class="company">
+                  ${app.job.company}
+                </div>
+
+                <div class="job-title">
+                  ${app.job.title}
+                </div>
+
+                <div class="location">
+                  ${app.job.location}
+                </div>
+
+              </div>
+
+              <div class="status ${app.status}">
+                ${app.status}
+              </div>
+
+            </div>
+
+            <div class="resume-section">
+
+              <div class="resume-title">
+                Resume
+              </div>
+
+              ${
+                app.resumePath
+
+                ?
+
+                `<a 
+                    href="http://localhost:8080/uploads/${app.resumePath}" 
+                    target="_blank"
+                    class="resume-link"
+                  >
+                    View Uploaded Resume
+                  </a>`
+
+                :
+
+                `<span style="color:#9ca3af;">
+                  Resume not uploaded
+                </span>`
+              }
+
+            </div>
+
+          </div>
+
+          `;
+
+        });
+
+        document.getElementById("applications").innerHTML = html;
+
+      });
+
+    }
+
+    loadApplications();
+
+  </script>
+
+</body>
+
+</html>

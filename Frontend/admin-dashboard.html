@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark">
+  <div class="container-fluid">
+    <span class="navbar-brand">Admin Dashboard</span>
+    <button class="btn btn-danger" onclick="logout()">Logout</button>
+  </div>
+</nav>
+
+<div class="container mt-4">
+
+  <!-- CREATE JOB -->
+  <h4>Post New Job</h4>
+
+  <input id="title" class="form-control mb-2" placeholder="Job Title">
+  <input id="company" class="form-control mb-2" placeholder="Company">
+  <input id="location" class="form-control mb-2" placeholder="Location">
+  <input id="salary" class="form-control mb-2" placeholder="Salary">
+  <textarea id="description" class="form-control mb-2" placeholder="Description"></textarea>
+
+  <button class="btn btn-success mb-4" onclick="createJob()">Post Job</button>
+
+  <!-- JOB LIST -->
+  <h4>All Jobs</h4>
+
+  <div id="jobs"></div>
+
+</div>
+
+<script>
+const BASE_URL = "http://localhost:8080/api";
+
+// FETCH JOBS
+function fetchJobs() {
+    fetch(`${BASE_URL}/jobs/all`)
+    .then(res => res.json())
+    .then(data => {
+        let html = "";
+
+        data.forEach(job => {
+            html += `
+            <div class="card mb-3 p-3">
+                <h5>${job.title}</h5>
+                <p>${job.company} - ${job.location}</p>
+                <button class="btn btn-danger" onclick="deleteJob(${job.id})">Delete</button>
+            </div>`;
+        });
+
+        document.getElementById("jobs").innerHTML = html;
+    });
+}
+
+// CREATE JOB
+function createJob() {
+    const adminId = localStorage.getItem("userId");
+
+    fetch(`${BASE_URL}/jobs/create?adminId=${adminId}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            title: document.getElementById("title").value,
+            company: document.getElementById("company").value,
+            location: document.getElementById("location").value,
+            salary: document.getElementById("salary").value,
+            description: document.getElementById("description").value
+        })
+    })
+    .then(res => res.text())
+    .then(data => {
+        alert(data);
+        fetchJobs(); // refresh list
+    });
+}
+
+// DELETE JOB
+function deleteJob(jobId) {
+    fetch(`${BASE_URL}/jobs/delete/${jobId}`, {
+        method: "DELETE"
+    })
+    .then(res => res.text())
+    .then(data => {
+        alert(data);
+        fetchJobs();
+    });
+}
+
+// LOGOUT
+function logout() {
+    localStorage.clear();
+    window.location.href = "index.html";
+}
+
+// AUTO LOAD
+fetchJobs();
+
+</script>
+
+</body>
+</html>

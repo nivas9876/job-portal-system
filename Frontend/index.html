@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      background:#0f172a;
+      overflow:hidden;
+    }
+
+    /* LEFT SIDE */
+
+    .left{
+      flex:1;
+      background:linear-gradient(135deg,#2563eb,#7c3aed);
+      color:white;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      padding:80px;
+      position:relative;
+    }
+
+    .left h1{
+      font-size:55px;
+      margin-bottom:20px;
+      line-height:1.1;
+    }
+
+    .left p{
+      font-size:18px;
+      color:#e2e8f0;
+      max-width:500px;
+      line-height:1.7;
+    }
+
+    .circle{
+      position:absolute;
+      border-radius:50%;
+      background:rgba(255,255,255,0.08);
+    }
+
+    .circle1{
+      width:250px;
+      height:250px;
+      top:-80px;
+      right:-80px;
+    }
+
+    .circle2{
+      width:180px;
+      height:180px;
+      bottom:-60px;
+      left:-60px;
+    }
+
+    /* RIGHT SIDE */
+
+    .right{
+      width:420px;
+      background:#111827;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:40px;
+    }
+
+    .login-box{
+      width:100%;
+    }
+
+    .logo{
+      color:white;
+      font-size:28px;
+      font-weight:600;
+      margin-bottom:10px;
+    }
+
+    .subtitle{
+      color:#94a3b8;
+      margin-bottom:40px;
+      font-size:14px;
+    }
+
+    .input-group{
+      margin-bottom:25px;
+    }
+
+    .input-group label{
+      display:block;
+      color:#cbd5e1;
+      margin-bottom:8px;
+      font-size:14px;
+    }
+
+    .input-group input{
+      width:100%;
+      padding:14px;
+      border:none;
+      outline:none;
+      border-radius:12px;
+      background:#1e293b;
+      color:white;
+      font-size:15px;
+      transition:0.3s;
+    }
+
+    .input-group input:focus{
+      border:1px solid #3b82f6;
+      box-shadow:0 0 10px rgba(59,130,246,0.4);
+    }
+
+    .login-btn{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:12px;
+      background:linear-gradient(to right,#3b82f6,#8b5cf6);
+      color:white;
+      font-size:16px;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s;
+      margin-top:10px;
+    }
+
+    .login-btn:hover{
+      transform:translateY(-2px);
+      opacity:0.95;
+    }
+
+    .bottom-text{
+      margin-top:25px;
+      text-align:center;
+      color:#94a3b8;
+      font-size:14px;
+    }
+
+    .bottom-text a{
+      color:#60a5fa;
+      text-decoration:none;
+      font-weight:500;
+    }
+
+    .bottom-text a:hover{
+      text-decoration:underline;
+    }
+
+    @media(max-width:900px){
+
+      .left{
+        display:none;
+      }
+
+      .right{
+        width:100%;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- LEFT SECTION -->
+
+  <div class="left">
+
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+
+    <h1>Welcome Back.</h1>
+
+    <p>
+      Access your account, manage your dashboard,
+      and continue your journey with us.
+    </p>
+
+  </div>
+
+  <!-- RIGHT SECTION -->
+
+  <div class="right">
+
+    <div class="login-box">
+
+      <div class="logo">Job Portal</div>
+
+      <div class="subtitle">
+        Please login to continue
+      </div>
+
+      <div class="input-group">
+        <label>Email Address</label>
+        <input type="email" id="email" placeholder="Enter your email">
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter your password">
+      </div>
+
+      <button class="login-btn" onclick="login()">
+        Login
+      </button>
+
+      <div class="bottom-text">
+        Don’t have an account?
+        <a href="register.html">Create Account</a>
+      </div>
+
+    </div>
+
+  </div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
